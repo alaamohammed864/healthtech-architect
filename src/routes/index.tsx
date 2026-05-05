@@ -1,26 +1,51 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import { CustomCursor } from "@/components/healthtech/CustomCursor";
+import { Navbar } from "@/components/healthtech/Navbar";
+import { Hero } from "@/components/healthtech/Hero";
+import { Niches } from "@/components/healthtech/Niches";
+import { Compliance } from "@/components/healthtech/Compliance";
+import { MvpFeatures } from "@/components/healthtech/MvpFeatures";
+import { TechStack } from "@/components/healthtech/TechStack";
+import { AiSection } from "@/components/healthtech/AiSection";
+import { Roadmap } from "@/components/healthtech/Roadmap";
+import { Quiz } from "@/components/healthtech/Quiz";
+import { Footer } from "@/components/healthtech/Footer";
+import { VideoModal, type VideoModalData } from "@/components/healthtech/VideoModal";
+import { useReveal } from "@/hooks/useReveal";
 
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "HealthTech Academy — بناء منصات تكنولوجيا الصحة" },
+      { name: "description", content: "دليل شامل تفاعلي بالعربية لبناء منصات HealthTech: التخصصات، الامتثال HIPAA/GDPR، MVP، التقنيات، والذكاء الاصطناعي." },
+      { property: "og:title", content: "HealthTech Academy — بناء منصات تكنولوجيا الصحة" },
+      { property: "og:description", content: "تعلّم بناء منصات صحية رقمية متوافقة مع المعايير العالمية." },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. For sites with multiple pages (About, Services, Contact, etc.),
-// create separate route files (about.tsx, services.tsx, contact.tsx) — don't put all pages in this file.
-function PlaceholderIndex() {
+function Index() {
+  const [modal, setModal] = useState<VideoModalData>(null);
+  useReveal();
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div>
+      <CustomCursor />
+      <Navbar />
+      <main>
+        <Hero />
+        <Niches openModal={setModal} />
+        <Compliance openModal={setModal} />
+        <MvpFeatures openModal={setModal} />
+        <TechStack />
+        <AiSection />
+        <Roadmap />
+        <Quiz />
+      </main>
+      <Footer />
+      <VideoModal data={modal} onClose={() => setModal(null)} />
     </div>
   );
-}
-
-function Index() {
-  return <PlaceholderIndex />;
 }
