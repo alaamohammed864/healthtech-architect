@@ -2,20 +2,31 @@ import { useEffect } from "react";
 
 export function useReveal() {
   useEffect(() => {
-    const els = document.querySelectorAll<HTMLElement>(".reveal:not(.visible)");
-    if (!els.length) return;
-    const obs = new IntersectionObserver(
+    const elements = document.querySelectorAll<HTMLElement>(".reveal");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!("IntersectionObserver" in window) || reduceMotion) {
+      elements.forEach((element) => element.classList.add("visible"));
+      return;
+    }
+
+    document.documentElement.classList.add("js-reveal");
+    const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("visible");
-            obs.unobserve(e.target);
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.15 }
+      { threshold: 0.15 },
     );
-    els.forEach((el) => obs.observe(el));
-    return () => obs.disconnect();
+
+    elements.forEach((element) => observer.observe(element));
+    return () => {
+      observer.disconnect();
+      document.documentElement.classList.remove("js-reveal");
+    };
   }, []);
 }

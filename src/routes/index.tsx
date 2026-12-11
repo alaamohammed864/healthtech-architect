@@ -18,9 +18,17 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "HealthTech Academy — بناء منصات تكنولوجيا الصحة" },
-      { name: "description", content: "دليل شامل تفاعلي بالعربية لبناء منصات HealthTech: التخصصات، الامتثال HIPAA/GDPR، MVP، التقنيات، والذكاء الاصطناعي." },
+      {
+        name: "description",
+        content:
+          "دليل تعليمي تفاعلي بالعربية عن تصميم منصات الصحة الرقمية، مع تنبيهات بشأن التنظيم والخصوصية والسلامة السريرية.",
+      },
       { property: "og:title", content: "HealthTech Academy — بناء منصات تكنولوجيا الصحة" },
-      { property: "og:description", content: "تعلّم بناء منصات صحية رقمية متوافقة مع المعايير العالمية." },
+      {
+        property: "og:description",
+        content:
+          "مفاهيم تعليمية حول منصات الصحة الرقمية، مع توضيح أن الامتثال يعتمد على السوق والسياق.",
+      },
     ],
   }),
   component: Index,

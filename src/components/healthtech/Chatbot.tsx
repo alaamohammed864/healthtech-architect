@@ -1,146 +1,236 @@
 import { useEffect, useRef, useState } from "react";
 
-const botResponses: Record<string, string> = {
-  مرحبا: "مرحباً! أنا مساعدك الطبي الذكي. كيف يمكنني مساعدتك اليوم؟",
-  السلام: "وعليكم السلام ورحمة الله. كيف يمكنني خدمتك؟",
-  صداع: "الصداع قد يكون بسبب التوتر أو الجفاف أو قلة النوم. إذا استمر أكثر من 48 ساعة أو كان شديداً يُنصح بمراجعة طبيب. هل تريد حجز موعد؟",
-  حمى: "الحمى التي تتجاوز 38.5°C تستوجب الاهتمام. تناول السوائل واستشر طبيبك إذا استمرت أكثر من يومين.",
-  حرارة: "ارتفاع الحرارة قد يكون عرَضاً لعدوى. راقب القراءات كل 4 ساعات وراجع الطبيب إن تجاوزت 39°C.",
-  موعد: "يسعدني مساعدتك في حجز موعد. هل تفضل استشارة فيديو أم حضورياً؟ وما التخصص المطلوب؟",
-  طبيب: "لدينا شبكة من أكثر من 500 طبيب متخصص متاحين 24/7. يمكنك الاختيار حسب التخصص أو التقييم أو الموقع.",
-  دواء: "للحصول على معلومات دوائية دقيقة وتفاعلات الأدوية، يُفضل استشارة الصيدلي. هل تريد التحدث مع صيدلي الآن؟",
-  وصفة: "يمكنك رفع صورة الوصفة وسنقوم بمراجعتها وتحضير الدواء للتوصيل خلال ساعات.",
-  تأمين: "نقبل أكثر من 30 شركة تأمين. يمكنك التحقق من تغطيتك مباشرة من حسابك في صفحة الإعدادات.",
-  default: "شكراً لتواصلك. سأقوم بتحليل استفسارك وتوجيهك للمتخصص المناسب. هل يمكنك توضيح احتياجك أكثر؟",
-};
+function getDemoReply(message: string) {
+  const text = message.trim().toLocaleLowerCase();
 
-function getBotReply(message: string) {
-  const msg = message.trim();
-  for (const k of Object.keys(botResponses)) {
-    if (k !== "default" && msg.includes(k)) return botResponses[k];
+  if (/طوارئ|ألم صدر|ضيق تنفس|إغماء|نزيف/.test(text)) {
+    return "هذا العرض لا يقيّم الحالات العاجلة. اتصل برقم الطوارئ المحلي أو توجّه إلى أقرب قسم طوارئ الآن.";
   }
-  return botResponses.default;
+  if (/موعد|حجز|طبيب|عيادة|تأمين/.test(text)) {
+    return "هذه واجهة توضيحية فقط؛ لا تتصل بأطباء أو مواعيد أو شركات تأمين ولا تستطيع إجراء حجز.";
+  }
+  if (/دواء|جرعة|وصفة|تفاعل دوائي/.test(text)) {
+    return "لا يقدّم هذا العرض إرشادات دوائية. لا تبدأ دواءً أو توقفه أو تغيّر جرعته بناءً على هذه المحاكاة؛ اسأل طبيباً أو صيدلياً مرخّصاً.";
+  }
+  if (/أعراض|صداع|حمى|حرارة|ألم|مرض|تشخيص/.test(text)) {
+    return "لا أستطيع تشخيص الأعراض أو تحديد علاج. تواصل مع مختص صحي مؤهل، واطلب رعاية عاجلة إذا كانت الأعراض شديدة أو مفاجئة.";
+  }
+  if (/مرحبا|مرحباً|السلام/.test(text)) {
+    return "أهلاً بك. هذا عرض محلي مبسّط يشرح حدود المساعد؛ لا يوفّر رعاية صحية أو خدمة متصلة.";
+  }
+  return "هذا نموذج تفاعلي محلي بمحتوى ثابت، وليس خدمة ذكاء اصطناعي أو رعاية طبية. جرّب سؤالاً عن المواعيد أو الأدوية لمعرفة حدود العرض.";
 }
 
 type Msg = { from: "bot" | "user"; text: string };
 
+const suggestions = ["معلومات عامة", "المواعيد", "الأدوية"];
+
 export function Chatbot() {
   const [messages, setMessages] = useState<Msg[]>([
-    { from: "bot", text: "مرحباً! أنا مساعدك الصحي الذكي. اسألني عن الأعراض، الأطباء، المواعيد، أو الأدوية." },
+    {
+      from: "bot",
+      text: "هذا نموذج توضيحي محلي، وليس مساعداً طبياً متصلاً. لا تشارك معلومات صحية أو شخصية هنا.",
+    },
   ]);
   const [input, setInput] = useState("");
   const [typing, setTyping] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const replyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
   }, [messages, typing]);
 
+  useEffect(
+    () => () => {
+      if (replyTimerRef.current) clearTimeout(replyTimerRef.current);
+    },
+    [],
+  );
+
   const send = () => {
-    const msg = input.trim();
-    if (!msg) return;
-    setMessages(m => [...m, { from: "user", text: msg }]);
+    const message = input.trim();
+    if (!message || typing) return;
+
+    setMessages((current) => [...current, { from: "user", text: message }]);
     setInput("");
     setTyping(true);
-    setTimeout(() => {
+    replyTimerRef.current = setTimeout(() => {
+      setMessages((current) => [...current, { from: "bot", text: getDemoReply(message) }]);
       setTyping(false);
-      setMessages(m => [...m, { from: "bot", text: getBotReply(msg) }]);
-    }, 1300);
+      replyTimerRef.current = null;
+    }, 500);
   };
 
-  const suggestions = ["صداع", "حجز موعد", "تأمين", "دواء"];
-
   return (
-    <div className="glass-card" style={{
-      display: "flex", flexDirection: "column", height: 520, overflow: "hidden",
-    }}>
-      <div style={{
-        padding: 18, borderBottom: "1px solid var(--border-soft)",
-        display: "flex", alignItems: "center", gap: 12,
-        background: "var(--bg-card)",
-      }}>
-        <div style={{
-          width: 42, height: 42, borderRadius: 12,
-          background: "linear-gradient(135deg, var(--teal-primary), var(--teal-light))",
-          display: "flex", alignItems: "center", justifyContent: "center",
-          color: "#001a18", fontFamily: "Cairo", fontWeight: 900,
-        }}>AI</div>
+    <div
+      className="glass-card"
+      style={{ display: "flex", flexDirection: "column", height: 520, overflow: "hidden" }}
+    >
+      <div
+        style={{
+          padding: 18,
+          borderBottom: "1px solid var(--border-soft)",
+          display: "flex",
+          alignItems: "center",
+          gap: 12,
+          background: "var(--bg-card)",
+        }}
+      >
+        <div
+          aria-hidden="true"
+          style={{
+            width: 42,
+            height: 42,
+            borderRadius: 12,
+            background: "linear-gradient(135deg, var(--teal-primary), var(--teal-light))",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            color: "#001a18",
+            fontFamily: "Cairo",
+            fontWeight: 900,
+          }}
+        >
+          AI
+        </div>
         <div style={{ flex: 1 }}>
-          <div style={{ fontFamily: "Cairo", fontWeight: 700 }}>المساعد الصحي الذكي</div>
-          <div style={{ fontSize: "0.78rem", color: "var(--teal-primary)", display: "flex", alignItems: "center", gap: 6 }}>
-            <span style={{
-              width: 8, height: 8, borderRadius: "50%", background: "var(--teal-primary)",
-              boxShadow: "0 0 8px var(--teal-primary)",
-            }} />
-            متصل الآن
+          <div style={{ fontFamily: "Cairo", fontWeight: 700 }}>مساعد صحي تجريبي</div>
+          <div style={{ fontSize: "0.78rem", color: "var(--text-muted)" }}>
+            محاكاة محلية · غير متصل بخدمة طبية
           </div>
         </div>
       </div>
 
-      <div ref={scrollRef} style={{ flex: 1, padding: 18, overflowY: "auto", display: "flex", flexDirection: "column", gap: 10 }}>
-        {messages.map((m, i) => (
-          <div key={i} style={{
-            alignSelf: m.from === "user" ? "flex-start" : "flex-end",
-            maxWidth: "82%",
-            background: m.from === "user" ? "linear-gradient(135deg, var(--teal-primary), var(--teal-light))" : "var(--bg-elevated)",
-            color: m.from === "user" ? "#001a18" : "var(--text-primary)",
-            padding: "10px 14px", borderRadius: 14,
-            borderBottomRightRadius: m.from === "user" ? 14 : 4,
-            borderBottomLeftRadius: m.from === "user" ? 4 : 14,
-            fontSize: "0.92rem", lineHeight: 1.7,
-            border: m.from === "bot" ? "1px solid var(--border-soft)" : "none",
-          }}>{m.text}</div>
+      <div
+        ref={scrollRef}
+        role="log"
+        aria-live="polite"
+        aria-relevant="additions"
+        aria-label="رسائل العرض التوضيحي"
+        style={{
+          flex: 1,
+          padding: 18,
+          overflowY: "auto",
+          display: "flex",
+          flexDirection: "column",
+          gap: 10,
+        }}
+      >
+        {messages.map((message, index) => (
+          <div
+            key={`${index}-${message.from}`}
+            style={{
+              alignSelf: message.from === "user" ? "flex-start" : "flex-end",
+              maxWidth: "82%",
+              background:
+                message.from === "user"
+                  ? "linear-gradient(135deg, var(--teal-primary), var(--teal-light))"
+                  : "var(--bg-elevated)",
+              color: message.from === "user" ? "#001a18" : "var(--text-primary)",
+              padding: "10px 14px",
+              borderRadius: 14,
+              borderBottomRightRadius: message.from === "user" ? 14 : 4,
+              borderBottomLeftRadius: message.from === "user" ? 4 : 14,
+              fontSize: "0.92rem",
+              lineHeight: 1.7,
+              border: message.from === "bot" ? "1px solid var(--border-soft)" : "none",
+            }}
+          >
+            {message.text}
+          </div>
         ))}
         {typing && (
-          <div style={{
-            alignSelf: "flex-end", padding: "10px 14px", borderRadius: 14,
-            background: "var(--bg-elevated)", border: "1px solid var(--border-soft)",
-            display: "flex", gap: 4,
-          }}>
-            {[0, 1, 2].map(i => (
-              <span key={i} style={{
-                width: 7, height: 7, borderRadius: "50%", background: "var(--teal-primary)",
-                animation: `chatdot 1.2s infinite ${i * 0.18}s`,
-              }} />
-            ))}
+          <div
+            role="status"
+            style={{
+              alignSelf: "flex-end",
+              padding: "10px 14px",
+              borderRadius: 14,
+              background: "var(--bg-elevated)",
+              color: "var(--text-muted)",
+            }}
+          >
+            جارٍ تجهيز رد توضيحي
           </div>
         )}
       </div>
 
       <div style={{ padding: "0 18px 8px", display: "flex", flexWrap: "wrap", gap: 6 }}>
-        {suggestions.map(s => (
-          <button key={s} onClick={() => { setInput(s); }} style={{
-            background: "var(--teal-dim)", color: "var(--teal-primary)",
-            border: "1px solid var(--glass-border)", padding: "5px 10px",
-            borderRadius: 999, fontSize: "0.78rem",
-          }}>{s}</button>
+        {suggestions.map((suggestion) => (
+          <button
+            key={suggestion}
+            type="button"
+            onClick={() => setInput(suggestion)}
+            style={{
+              background: "var(--teal-dim)",
+              color: "var(--teal-primary)",
+              border: "1px solid var(--glass-border)",
+              padding: "5px 10px",
+              borderRadius: 999,
+              fontSize: "0.78rem",
+            }}
+          >
+            {suggestion}
+          </button>
         ))}
       </div>
 
-      <div style={{
-        padding: 14, borderTop: "1px solid var(--border-soft)",
-        display: "flex", gap: 10, background: "var(--bg-card)",
-      }}>
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          send();
+        }}
+        style={{
+          padding: 14,
+          borderTop: "1px solid var(--border-soft)",
+          display: "flex",
+          gap: 10,
+          background: "var(--bg-card)",
+        }}
+      >
         <input
           value={input}
-          onChange={(e) => setInput(e.target.value)}
-          onKeyDown={(e) => { if (e.key === "Enter") send(); }}
-          placeholder="اكتب رسالتك..."
+          onChange={(event) => setInput(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" && (event.nativeEvent.isComposing || event.keyCode === 229))
+              event.preventDefault();
+          }}
+          aria-label="رسالتك للعرض التوضيحي"
+          maxLength={500}
+          placeholder="اكتب سؤالاً عاماً، دون بيانات شخصية"
           style={{
-            flex: 1, background: "var(--bg-elevated)", border: "1px solid var(--border-soft)",
-            color: "var(--text-primary)", padding: "12px 14px", borderRadius: 10,
-            fontFamily: "Tajawal", fontSize: "0.95rem", outline: "none",
+            flex: 1,
+            minWidth: 0,
+            background: "var(--bg-elevated)",
+            border: "1px solid var(--border-soft)",
+            color: "var(--text-primary)",
+            padding: "12px 14px",
+            borderRadius: 10,
+            fontFamily: "Tajawal",
+            fontSize: "0.95rem",
           }}
         />
-        <button onClick={send} className="btn-primary" style={{ padding: "10px 22px" }}>إرسال</button>
-      </div>
-
-      <style>{`
-        @keyframes chatdot {
-          0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
-          30% { transform: translateY(-5px); opacity: 1; }
-        }
-      `}</style>
+        <button
+          type="submit"
+          disabled={!input.trim() || typing}
+          className="btn-primary"
+          style={{ padding: "10px 22px" }}
+        >
+          إرسال
+        </button>
+      </form>
+      <p
+        style={{
+          margin: 0,
+          padding: "0 14px 12px",
+          background: "var(--bg-card)",
+          color: "var(--text-muted)",
+          fontSize: "0.78rem",
+        }}
+      >
+        لا تدخل أعراضاً أو معلومات صحية أو بيانات تعريفية.
+      </p>
     </div>
   );
 }
