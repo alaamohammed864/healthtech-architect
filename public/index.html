@@ -1,0 +1,1277 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b1d2e" />
+    <meta
+      name="description"
+      content="دليلك العربي لبناء منصات HealthTech: التخصصات، الامتثال، ميزات MVP، التقنيات، والذكاء الاصطناعي."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="HealthTech Academy — بناء منصات تكنولوجيا الصحة" />
+    <meta property="og:description" content="تعلّم بناء منصات صحية رقمية من الفكرة إلى الإطلاق." />
+    <title>HealthTech Academy — بناء منصات تكنولوجيا الصحة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b1d2e;
+        --surface: #0f2438;
+        --surface-raised: #132d46;
+        --teal: #00c4b3;
+        --teal-bright: #00e5d3;
+        --orange: #ff6b35;
+        --text: #e8f4f8;
+        --muted: #9ab6c8;
+        --border: #1e3a52;
+        --radius: 18px;
+        font-family: "Tajawal", sans-serif;
+        scroll-behavior: smooth;
+        scroll-padding-top: 88px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        overflow-x: hidden;
+        background: var(--bg);
+        color: var(--text);
+        font-size: 17px;
+        line-height: 1.7;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      button {
+        color: inherit;
+        font: inherit;
+      }
+
+      a:focus-visible,
+      button:focus-visible {
+        outline: 3px solid var(--teal-bright);
+        outline-offset: 4px;
+      }
+
+      .container {
+        width: min(1160px, calc(100% - 40px));
+        margin-inline: auto;
+      }
+
+      .site-header {
+        position: sticky;
+        z-index: 10;
+        top: 0;
+        border-bottom: 1px solid rgb(0 196 179 / 14%);
+        background: rgb(11 29 46 / 92%);
+        backdrop-filter: blur(16px);
+      }
+
+      .nav {
+        display: flex;
+        min-height: 72px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--text);
+        font-family: "Cairo", sans-serif;
+        font-size: 1.12rem;
+        font-weight: 900;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 40px;
+        height: 40px;
+        place-items: center;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--teal), var(--teal-bright));
+        box-shadow: 0 8px 24px rgb(0 196 179 / 22%);
+        color: #001a18;
+        direction: ltr;
+      }
+
+      .brand-name span {
+        color: var(--teal);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .nav-links a {
+        padding: 8px 11px;
+        border-radius: 9px;
+        color: var(--muted);
+        font-size: 0.9rem;
+        text-decoration: none;
+        transition: 160ms ease;
+      }
+
+      .nav-links a:hover {
+        background: rgb(0 196 179 / 10%);
+        color: var(--teal-bright);
+      }
+
+      .menu-toggle {
+        display: none;
+        min-width: 44px;
+        min-height: 44px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--surface);
+        cursor: pointer;
+      }
+
+      .hero {
+        position: relative;
+        display: grid;
+        min-height: 650px;
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: center;
+        gap: 56px;
+        padding-block: 84px;
+        isolation: isolate;
+      }
+
+      .hero::before {
+        position: absolute;
+        z-index: -1;
+        inset: 0 -12vw;
+        background-image: radial-gradient(rgb(0 196 179 / 14%) 1px, transparent 1px);
+        background-size: 30px 30px;
+        content: "";
+        mask-image: linear-gradient(to bottom, #000 10%, transparent 92%);
+      }
+
+      .hero-copy {
+        max-width: 650px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 18px;
+        color: var(--teal-bright);
+        font-size: 0.9rem;
+        font-weight: 700;
+      }
+
+      .eyebrow::before {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--teal);
+        box-shadow: 0 0 14px var(--teal);
+        content: "";
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        margin-top: 0;
+        font-family: "Cairo", sans-serif;
+        font-weight: 800;
+        line-height: 1.35;
+      }
+
+      h1 {
+        margin-bottom: 18px;
+        font-size: clamp(2.4rem, 5vw, 4.25rem);
+        line-height: 1.2;
+      }
+
+      h2 {
+        margin-bottom: 12px;
+        font-size: clamp(1.9rem, 3.8vw, 3rem);
+      }
+
+      .gradient {
+        background: linear-gradient(120deg, var(--teal-bright), var(--teal), var(--orange));
+        background-clip: text;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .hero-copy > p,
+      .section-heading > p {
+        color: var(--muted);
+        font-size: 1.08rem;
+      }
+
+      .hero-copy > p {
+        max-width: 600px;
+        margin-bottom: 28px;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 22px;
+        border: 1px solid transparent;
+        border-radius: 12px;
+        font-family: "Cairo", sans-serif;
+        font-weight: 700;
+        text-decoration: none;
+        transition:
+          transform 160ms ease,
+          box-shadow 160ms ease;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+      }
+
+      .button-primary {
+        background: linear-gradient(135deg, var(--teal), var(--teal-bright));
+        box-shadow: 0 8px 24px rgb(0 196 179 / 23%);
+        color: #001a18;
+      }
+
+      .button-secondary {
+        border-color: rgb(0 196 179 / 32%);
+        background: rgb(15 36 56 / 70%);
+        color: var(--text);
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-top: 38px;
+        padding-top: 24px;
+        border-top: 1px solid var(--border);
+      }
+
+      .stat strong {
+        display: block;
+        color: var(--teal-bright);
+        font-family: "Cairo", sans-serif;
+        font-size: 1.8rem;
+        line-height: 1.3;
+      }
+
+      .stat span {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .dashboard,
+      .card,
+      .quiz-card {
+        border: 1px solid rgb(0 196 179 / 18%);
+        border-radius: var(--radius);
+        background: linear-gradient(145deg, rgb(19 45 70 / 92%), rgb(15 36 56 / 92%));
+        box-shadow: 0 24px 70px rgb(0 0 0 / 18%);
+      }
+
+      .dashboard {
+        padding: 24px;
+      }
+
+      .dashboard-top,
+      .metric-heading,
+      .section-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .dashboard-top {
+        margin-bottom: 18px;
+      }
+
+      .dashboard-top p,
+      .metric-heading span {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+
+      .dashboard-top strong {
+        font-family: "Cairo", sans-serif;
+        font-size: 1.15rem;
+      }
+
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: var(--teal-bright);
+        font-size: 0.83rem;
+      }
+
+      .status::before {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--teal);
+        content: "";
+      }
+
+      .ecg {
+        overflow: hidden;
+        padding: 14px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: #10283d;
+      }
+
+      .ecg svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .metric {
+        padding: 12px;
+        border: 1px solid var(--border);
+        border-radius: 11px;
+        background: #10283d;
+      }
+
+      .metric span {
+        color: var(--muted);
+        font-size: 0.8rem;
+      }
+
+      .metric strong {
+        display: block;
+        color: var(--teal-bright);
+        font-family: "Cairo", sans-serif;
+        font-size: 1.2rem;
+      }
+
+      .section {
+        padding-block: 88px;
+      }
+
+      .section-alt {
+        background: rgb(15 36 56 / 62%);
+      }
+
+      .section-heading {
+        display: block;
+        max-width: 760px;
+        margin: 0 auto 38px;
+        text-align: center;
+      }
+
+      .section-kicker {
+        color: var(--teal);
+        font-size: 0.9rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+
+      .section-heading > p {
+        margin: 0;
+      }
+
+      .grid {
+        display: grid;
+        gap: 16px;
+      }
+
+      .grid-five {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+
+      .grid-four {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .card {
+        height: 100%;
+        padding: 22px;
+        transition:
+          transform 180ms ease,
+          border-color 180ms ease;
+      }
+
+      .card:hover {
+        transform: translateY(-4px);
+        border-color: rgb(0 196 179 / 55%);
+      }
+
+      .card-icon {
+        display: grid;
+        width: 44px;
+        height: 44px;
+        margin-bottom: 14px;
+        place-items: center;
+        border-radius: 12px;
+        background: rgb(0 196 179 / 12%);
+        color: var(--teal-bright);
+        font-family: "Cairo", sans-serif;
+        font-weight: 800;
+      }
+
+      .card h3 {
+        margin-bottom: 7px;
+        font-size: 1.05rem;
+      }
+
+      .card p,
+      .card li {
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .card p {
+        margin-bottom: 0;
+      }
+
+      .card ul {
+        display: grid;
+        gap: 6px;
+        margin: 12px 0 0;
+        padding-right: 18px;
+      }
+
+      .card li::marker {
+        color: var(--teal);
+      }
+
+      .compliance-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .compliance-card {
+        padding: 22px;
+        border-right: 3px solid var(--teal);
+        border-radius: 12px;
+        background: var(--surface);
+      }
+
+      .compliance-card:nth-child(3) {
+        border-color: var(--orange);
+      }
+
+      .compliance-card h3 {
+        margin-bottom: 3px;
+      }
+
+      .compliance-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .feature-list {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .feature {
+        padding: 18px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: var(--surface);
+      }
+
+      .feature b {
+        display: block;
+        margin-bottom: 6px;
+        color: var(--teal-bright);
+        font-family: "Cairo", sans-serif;
+      }
+
+      .feature span {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .tech {
+        direction: ltr;
+        text-align: right;
+      }
+
+      .tech small {
+        display: block;
+        margin-top: 8px;
+        color: var(--muted);
+        direction: rtl;
+        text-align: right;
+      }
+
+      .tech strong {
+        color: var(--teal-bright);
+        font-family: "Cairo", sans-serif;
+      }
+
+      .roadmap {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        counter-reset: phase;
+      }
+
+      .phase {
+        position: relative;
+        padding: 22px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: var(--surface);
+        counter-increment: phase;
+      }
+
+      .phase::before {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--teal);
+        content: "0" counter(phase);
+        font-family: "Cairo", sans-serif;
+        font-size: 1.7rem;
+        font-weight: 900;
+      }
+
+      .phase:nth-child(3)::before {
+        color: var(--orange);
+      }
+
+      .phase span {
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+
+      .phase h3 {
+        margin: 7px 0;
+        font-size: 1.08rem;
+      }
+
+      .phase p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .quiz-wrap {
+        max-width: 760px;
+        margin-inline: auto;
+      }
+
+      .quiz-card {
+        padding: clamp(20px, 5vw, 36px);
+      }
+
+      .quiz-progress {
+        height: 7px;
+        margin: 10px 0 22px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: var(--surface-raised);
+      }
+
+      .quiz-progress span {
+        display: block;
+        width: 0;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, var(--teal), var(--orange));
+        transition: width 180ms ease;
+      }
+
+      .quiz-options {
+        display: grid;
+        gap: 9px;
+        margin-top: 18px;
+      }
+
+      .quiz-option {
+        padding: 12px 15px;
+        border: 1px solid var(--border);
+        border-radius: 11px;
+        background: var(--surface-raised);
+        text-align: right;
+        cursor: pointer;
+        transition:
+          border-color 150ms ease,
+          background 150ms ease;
+      }
+
+      .quiz-option:hover:not(:disabled) {
+        border-color: var(--teal);
+      }
+
+      .quiz-option:disabled {
+        cursor: default;
+        opacity: 1;
+      }
+
+      .quiz-option.correct {
+        border-color: var(--teal);
+        background: rgb(0 196 179 / 14%);
+      }
+
+      .quiz-option.incorrect {
+        border-color: var(--orange);
+        background: rgb(255 107 53 / 14%);
+      }
+
+      .quiz-feedback {
+        min-height: 1.8em;
+        margin: 12px 0;
+        color: var(--muted);
+      }
+
+      .quiz-controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .quiz-controls .button {
+        border: 0;
+        cursor: pointer;
+      }
+
+      .quiz-controls .button:disabled {
+        cursor: not-allowed;
+        opacity: 0.45;
+        transform: none;
+      }
+
+      .site-footer {
+        padding-block: 30px;
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.9rem;
+        text-align: center;
+      }
+
+      .site-footer a {
+        color: var(--teal-bright);
+        text-decoration: none;
+      }
+
+      @media (max-width: 1000px) {
+        .nav-links {
+          gap: 0;
+        }
+
+        .nav-links a {
+          padding-inline: 8px;
+          font-size: 0.83rem;
+        }
+
+        .grid-five,
+        .feature-list {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .grid-four,
+        .compliance-grid,
+        .roadmap {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 760px) {
+        .container {
+          width: min(100% - 30px, 560px);
+        }
+
+        .nav {
+          min-height: 66px;
+        }
+
+        .menu-toggle {
+          display: inline-grid;
+          place-items: center;
+        }
+
+        .nav-links {
+          position: absolute;
+          top: calc(100% + 1px);
+          right: 0;
+          left: 0;
+          display: none;
+          align-items: stretch;
+          padding: 10px 18px 16px;
+          border-bottom: 1px solid var(--border);
+          background: var(--bg);
+        }
+
+        .nav-links.is-open {
+          display: grid;
+        }
+
+        .nav-links a {
+          padding: 10px 12px;
+          font-size: 1rem;
+        }
+
+        .hero {
+          min-height: auto;
+          grid-template-columns: 1fr;
+          gap: 34px;
+          padding-block: 64px;
+        }
+
+        .dashboard {
+          max-width: 520px;
+        }
+
+        .stats {
+          gap: 8px;
+        }
+
+        .stat strong {
+          font-size: 1.5rem;
+        }
+
+        .section {
+          padding-block: 64px;
+        }
+
+        .grid-five,
+        .grid-four,
+        .compliance-grid,
+        .feature-list,
+        .roadmap {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 460px) {
+        body {
+          font-size: 16px;
+        }
+
+        .grid-five,
+        .grid-four,
+        .compliance-grid,
+        .feature-list,
+        .roadmap {
+          grid-template-columns: 1fr;
+        }
+
+        .dashboard {
+          padding: 16px;
+        }
+
+        .stats {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+
+        .stat {
+          display: flex;
+          align-items: baseline;
+          gap: 10px;
+        }
+
+        .stat strong {
+          min-width: 88px;
+        }
+
+        .actions .button {
+          width: 100%;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav container" aria-label="التنقل الرئيسي">
+        <a class="brand" href="#home" aria-label="HealthTech Academy - الرئيسية">
+          <span class="brand-mark" aria-hidden="true">H+</span>
+          <span class="brand-name">Health<span>Tech</span></span>
+        </a>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="فتح القائمة"
+          aria-expanded="false"
+          aria-controls="primary-links"
+        >
+          ☰
+        </button>
+        <div class="nav-links" id="primary-links">
+          <a href="#specialties">التخصصات</a>
+          <a href="#compliance">الامتثال</a>
+          <a href="#mvp">ميزات MVP</a>
+          <a href="#technology">التقنيات</a>
+          <a href="#roadmap">خارطة الطريق</a>
+          <a href="#quiz">اختبر معلوماتك</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <div class="container hero" id="home">
+        <section class="hero-copy" aria-labelledby="hero-title">
+          <span class="eyebrow">منصة عربية تفاعلية لتكنولوجيا الصحة</span>
+          <h1 id="hero-title">
+            ابنِ منصات <span class="gradient">HealthTech</span> تغيّر مستقبل الرعاية الصحية
+          </h1>
+          <p>
+            دليل عملي لتصميم وتطوير وإطلاق منصات صحية رقمية؛ من اختيار المجال والالتزام بالمعايير
+            إلى بناء النسخة الأولى والتوسع.
+          </p>
+          <div class="actions">
+            <a class="button button-primary" href="#specialties">ابدأ رحلتك</a>
+            <a class="button button-secondary" href="#roadmap">استكشف خارطة الطريق</a>
+          </div>
+          <div class="stats" aria-label="مؤشرات توضيحية">
+            <div class="stat"><strong>5</strong><span>مجالات صحية رقمية</span></div>
+            <div class="stat"><strong>4</strong><span>أطر امتثال أساسية</span></div>
+            <div class="stat"><strong>12</strong><span>شهراً من الفكرة للإطلاق</span></div>
+          </div>
+        </section>
+
+        <aside class="dashboard" aria-label="تصور توضيحي للوحة صحية رقمية">
+          <div class="dashboard-top">
+            <div>
+              <p>تصور توضيحي — لوحة المريض</p>
+              <strong>مؤشرات صحية لحظية</strong>
+            </div>
+            <span class="status">متصل</span>
+          </div>
+          <div class="ecg">
+            <div class="metric-heading"><span>مخطط القلب</span><span>72 نبضة/دقيقة</span></div>
+            <svg viewBox="0 0 400 100" role="img" aria-label="رسم توضيحي لمخطط القلب">
+              <defs>
+                <linearGradient id="pulse" x1="0" x2="1">
+                  <stop offset="0" stop-color="#00c4b3" />
+                  <stop offset="1" stop-color="#00e5d3" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M0 50h76l10-25 12 50 12-37 12 12h72l12-30 12 60 12-32 12 2h64l12-20 12 40 12-20h60"
+                fill="none"
+                stroke="url(#pulse)"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="3"
+              />
+            </svg>
+          </div>
+          <div class="metrics">
+            <div class="metric">
+              <span>ضغط الدم</span><strong>120/80 <small>mmHg</small></strong>
+            </div>
+            <div class="metric"><span>الأكسجين</span><strong>98%</strong></div>
+            <div class="metric"><span>الحرارة</span><strong>36.7°C</strong></div>
+            <div class="metric">
+              <span>السكر</span><strong>94 <small>mg/dL</small></strong>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <section class="section" id="specialties">
+        <div class="container">
+          <header class="section-heading">
+            <span class="section-kicker">التخصصات</span>
+            <h2>خمسة مجالات <span class="gradient">تشكل مستقبل الصحة</span></h2>
+            <p>ابدأ بتحديد المشكلة الصحية والجمهور، ثم اختر المجال والتقنيات المناسبة للحل.</p>
+          </header>
+          <div class="grid grid-five">
+            <article class="card">
+              <span class="card-icon" aria-hidden="true">01</span>
+              <h3>الطب عن بُعد</h3>
+              <p>استشارات مرئية وصوتية، وصفات رقمية، وجدولة آمنة للمواعيد.</p>
+            </article>
+            <article class="card">
+              <span class="card-icon" aria-hidden="true">02</span>
+              <h3>السجلات الطبية</h3>
+              <p>ملف طبي موحد يدعم التبادل المنظم للبيانات عبر FHIR.</p>
+            </article>
+            <article class="card">
+              <span class="card-icon" aria-hidden="true">03</span>
+              <h3>تتبع الصحة</h3>
+              <p>ربط الأجهزة القابلة للارتداء وعرض المؤشرات للمستخدم.</p>
+            </article>
+            <article class="card">
+              <span class="card-icon" aria-hidden="true">04</span>
+              <h3>الصيدلية الرقمية</h3>
+              <p>إدارة الوصفات والمخزون والطلبات والتوصيل المنزلي.</p>
+            </article>
+            <article class="card">
+              <span class="card-icon" aria-hidden="true">05</span>
+              <h3>الذكاء الاصطناعي الطبي</h3>
+              <p>أدوات مساندة لتحليل المعلومات ودعم القرار السريري.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="compliance">
+        <div class="container">
+          <header class="section-heading">
+            <span class="section-kicker">الامتثال والخصوصية</span>
+            <h2>صمّم الثقة <span class="gradient">منذ اليوم الأول</span></h2>
+            <p>تختلف المتطلبات حسب السوق ونوع المنتج؛ استشر مختصاً قانونياً وتنظيمياً قبل الإطلاق.</p>
+          </header>
+          <div class="compliance-grid">
+            <article class="compliance-card">
+              <h3>HIPAA</h3>
+              <p>
+                متطلبات حماية المعلومات الصحية في الولايات المتحدة، بما يشمل الضوابط الإدارية
+                والتقنية.
+              </p>
+            </article>
+            <article class="compliance-card">
+              <h3>GDPR</h3>
+              <p>حقوق الأفراد وحماية البيانات الشخصية عند التعامل مع مستخدمي الاتحاد الأوروبي.</p>
+            </article>
+            <article class="compliance-card">
+              <h3>FDA / SaMD</h3>
+              <p>قد تنطبق متطلبات الأجهزة الطبية على بعض البرمجيات بحسب الغرض المقصود والوظيفة.</p>
+            </article>
+            <article class="compliance-card">
+              <h3>ISO 27001</h3>
+              <p>إطار لإدارة أمن المعلومات وتحسين الضوابط والحوكمة الأمنية في المؤسسة.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="mvp">
+        <div class="container">
+          <header class="section-heading">
+            <span class="section-kicker">النسخة الأولى — MVP</span>
+            <h2>أساسيات <span class="gradient">منصة صحية قابلة للإطلاق</span></h2>
+            <p>ابدأ بتجربة مركّزة، واختبرها مع المستخدمين قبل توسيع نطاق المنتج.</p>
+          </header>
+          <div class="feature-list">
+            <article class="feature">
+              <b>01 · الهوية والأدوار</b><span>مصادقة آمنة وصلاحيات مناسبة لكل مستخدم.</span>
+            </article>
+            <article class="feature">
+              <b>02 · المواعيد</b><span>حجز وإعادة جدولة وتنبيهات واضحة.</span>
+            </article>
+            <article class="feature">
+              <b>03 · الاستشارات</b><span>تواصل مناسب للسياق مع ضوابط الخصوصية.</span>
+            </article>
+            <article class="feature">
+              <b>04 · السجلات</b><span>إدارة منظمة للبيانات الصحية وسجل الوصول.</span>
+            </article>
+            <article class="feature">
+              <b>05 · الدفع والتغطية</b><span>فواتير وطرق دفع ملائمة للسوق المستهدف.</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="technology">
+        <div class="container">
+          <header class="section-heading">
+            <span class="section-kicker">التقنيات</span>
+            <h2>مكدس تقني <span class="gradient">يبني أساساً متيناً</span></h2>
+            <p>اختيار التقنية يتبع متطلبات الأمان والتشغيل والتكامل، لا الصيحات وحدها.</p>
+          </header>
+          <div class="grid grid-four">
+            <article class="card tech">
+              <strong>React.js</strong><small>واجهات تفاعلية قابلة لإعادة الاستخدام.</small>
+            </article>
+            <article class="card tech">
+              <strong>Node.js</strong><small>واجهات خلفية وخدمات غير متزامنة.</small>
+            </article>
+            <article class="card tech">
+              <strong>PostgreSQL</strong><small>بيانات علائقية وضوابط وصول دقيقة.</small>
+            </article>
+            <article class="card tech">
+              <strong>HL7 FHIR</strong><small>تبادل منظم للمعلومات الصحية.</small>
+            </article>
+            <article class="card tech">
+              <strong>AWS</strong><small>خدمات سحابية وفق نطاق الامتثال المطلوب.</small>
+            </article>
+            <article class="card tech">
+              <strong>Docker</strong><small>بيئات تشغيل ونشر متسقة.</small>
+            </article>
+            <article class="card tech">
+              <strong>TensorFlow</strong><small>أدوات لبناء نماذج تعلم آلي.</small>
+            </article>
+            <article class="card tech">
+              <strong>WebRTC</strong><small>اتصال صوتي ومرئي لحظي عبر الويب.</small>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="ai">
+        <div class="container">
+          <header class="section-heading">
+            <span class="section-kicker">الذكاء الاصطناعي</span>
+            <h2>تقنيات <span class="gradient">تساند الرعاية الصحية</span></h2>
+            <p>استخدم الذكاء الاصطناعي بمسؤولية، مع إشراف سريري وتقييم مناسب للمخاطر والتحيز.</p>
+          </header>
+          <div class="grid grid-four">
+            <article class="card">
+              <span class="card-icon" aria-hidden="true">Dx</span>
+              <h3>دعم القرار</h3>
+              <p>مساعدة المختصين على مراجعة المعلومات ذات الصلة.</p>
+            </article>
+            <article class="card">
+              <span class="card-icon" aria-hidden="true">Rx</span>
+              <h3>مراجعة الأدوية</h3>
+              <p>أدوات للتحقق من التداخلات والتنبيه للمراجعة المهنية.</p>
+            </article>
+            <article class="card">
+              <span class="card-icon" aria-hidden="true">Pr</span>
+              <h3>تحليل المخاطر</h3>
+              <p>نماذج تقديرية تحتاج إلى تحقق ومراقبة مستمرة.</p>
+            </article>
+            <article class="card">
+              <span class="card-icon" aria-hidden="true">NL</span>
+              <h3>اللغة الطبية</h3>
+              <p>استخراج المعلومات المنظمة من النصوص السريرية.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="roadmap">
+        <div class="container">
+          <header class="section-heading">
+            <span class="section-kicker">خارطة الطريق</span>
+            <h2>من الفكرة إلى الإطلاق <span class="gradient">خطوة بخطوة</span></h2>
+            <p>الأطر الزمنية تقريبية، وتتغير وفق نطاق المنتج والسوق والجاهزية التنظيمية.</p>
+          </header>
+          <div class="roadmap">
+            <article class="phase">
+              <span>الأشهر 1–3</span>
+              <h3>البحث والتأسيس</h3>
+              <p>تحقق من الحاجة، حدد المستخدمين، وافهم الالتزامات.</p>
+            </article>
+            <article class="phase">
+              <span>الأشهر 4–6</span>
+              <h3>بناء MVP</h3>
+              <p>طوّر المسار الأساسي واختبره مع مستخدمين حقيقيين.</p>
+            </article>
+            <article class="phase">
+              <span>الأشهر 7–9</span>
+              <h3>الاختبار والإطلاق</h3>
+              <p>حسّن الجودة والأمان وابدأ بإطلاق محدود.</p>
+            </article>
+            <article class="phase">
+              <span>الأشهر 10–12</span>
+              <h3>التوسع والتحسين</h3>
+              <p>تابع النتائج، حسّن المنتج، وابنِ الشراكات.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="quiz">
+        <div class="container quiz-wrap">
+          <header class="section-heading">
+            <span class="section-kicker">اختبر معلوماتك</span>
+            <h2>هل أنت مستعد <span class="gradient">لبناء منتج صحي؟</span></h2>
+          </header>
+          <div class="quiz-card" aria-live="polite">
+            <div class="quiz-controls">
+              <span id="quiz-count">السؤال 1 من 3</span>
+              <span id="quiz-score">النتيجة: 0</span>
+            </div>
+            <div class="quiz-progress" aria-hidden="true"><span id="quiz-progress"></span></div>
+            <h3 id="quiz-question"></h3>
+            <div class="quiz-options" id="quiz-options"></div>
+            <p class="quiz-feedback" id="quiz-feedback"></p>
+            <div class="quiz-controls">
+              <span></span>
+              <button class="button button-primary" id="quiz-next" type="button" disabled>
+                السؤال التالي
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>HealthTech Academy — محتوى تعليمي لبناء حلول الصحة الرقمية.</p>
+        <a href="#home">العودة إلى الأعلى ↑</a>
+      </div>
+    </footer>
+
+    <script>
+      const menuButton = document.querySelector(".menu-toggle");
+      const navLinks = document.querySelector(".nav-links");
+
+      menuButton.addEventListener("click", () => {
+        const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+        menuButton.setAttribute("aria-expanded", String(!isOpen));
+        menuButton.setAttribute("aria-label", isOpen ? "فتح القائمة" : "إغلاق القائمة");
+        navLinks.classList.toggle("is-open", !isOpen);
+      });
+
+      navLinks.addEventListener("click", (event) => {
+        if (event.target.closest("a")) {
+          navLinks.classList.remove("is-open");
+          menuButton.setAttribute("aria-expanded", "false");
+          menuButton.setAttribute("aria-label", "فتح القائمة");
+        }
+      });
+
+      const questions = [
+        {
+          question: "أي معيار يُستخدم لتبادل المعلومات الصحية إلكترونياً؟",
+          options: ["HL7 FHIR", "WebRTC", "CSS", "Docker"],
+          answer: 0,
+          explanation: "يساعد HL7 FHIR الأنظمة الصحية على تبادل البيانات بصيغ وواجهات موحدة.",
+        },
+        {
+          question: "ما الخطوة الأنسب قبل توسيع ميزات النسخة الأولى؟",
+          options: [
+            "إطلاق جميع الأفكار",
+            "اختبار الحاجة مع المستخدمين",
+            "إلغاء مراجعة الأمان",
+            "تغيير قاعدة البيانات",
+          ],
+          answer: 1,
+          explanation:
+            "اختبار الحاجة وتجربة المسار الأساسي يقللان المخاطر قبل الاستثمار في التوسع.",
+        },
+        {
+          question: "متى ينبغي مراجعة متطلبات الامتثال؟",
+          options: [
+            "بعد الإطلاق فقط",
+            "حسب السوق ونوع المنتج قبل الإطلاق",
+            "لا حاجة لمراجعتها",
+            "عند إضافة الألوان",
+          ],
+          answer: 1,
+          explanation: "تتحدد المتطلبات وفق المستخدمين والسوق والوظائف المقصودة للمنتج.",
+        },
+      ];
+
+      let questionIndex = 0;
+      let score = 0;
+      let answered = false;
+      let completed = false;
+      const questionElement = document.querySelector("#quiz-question");
+      const optionsElement = document.querySelector("#quiz-options");
+      const feedbackElement = document.querySelector("#quiz-feedback");
+      const nextButton = document.querySelector("#quiz-next");
+
+      function renderQuestion() {
+        const question = questions[questionIndex];
+        answered = false;
+        completed = false;
+        document.querySelector("#quiz-count").textContent =
+          `السؤال ${questionIndex + 1} من ${questions.length}`;
+        document.querySelector("#quiz-score").textContent = `النتيجة: ${score}`;
+        document.querySelector("#quiz-progress").style.width =
+          `${(questionIndex / questions.length) * 100}%`;
+        questionElement.textContent = question.question;
+        feedbackElement.textContent = "";
+        nextButton.disabled = true;
+        nextButton.textContent =
+          questionIndex === questions.length - 1 ? "عرض النتيجة" : "السؤال التالي";
+        optionsElement.replaceChildren();
+
+        question.options.forEach((option, index) => {
+          const button = document.createElement("button");
+          button.className = "quiz-option";
+          button.type = "button";
+          button.textContent = option;
+          button.addEventListener("click", () => chooseAnswer(index));
+          optionsElement.append(button);
+        });
+      }
+
+      function chooseAnswer(selectedIndex) {
+        if (answered) return;
+        answered = true;
+        const question = questions[questionIndex];
+        const options = optionsElement.querySelectorAll("button");
+        options.forEach((option, index) => {
+          option.disabled = true;
+          if (index === question.answer) option.classList.add("correct");
+          else if (index === selectedIndex) option.classList.add("incorrect");
+        });
+        if (selectedIndex === question.answer) score += 1;
+        document.querySelector("#quiz-score").textContent = `النتيجة: ${score}`;
+        feedbackElement.textContent = question.explanation;
+        nextButton.disabled = false;
+      }
+
+      nextButton.addEventListener("click", () => {
+        if (completed) {
+          questionIndex = 0;
+          score = 0;
+          renderQuestion();
+          return;
+        }
+        if (!answered) return;
+        if (questionIndex < questions.length - 1) {
+          questionIndex += 1;
+          renderQuestion();
+          return;
+        }
+        questionElement.textContent = `أجبت إجابة صحيحة عن ${score} من ${questions.length}.`;
+        optionsElement.replaceChildren();
+        feedbackElement.textContent =
+          score === questions.length
+            ? "ممتاز! لديك أساس جيد للانطلاق."
+            : "راجع الأقسام أعلاه ثم أعد المحاولة.";
+        document.querySelector("#quiz-count").textContent = "اكتمل الاختبار";
+        document.querySelector("#quiz-progress").style.width = "100%";
+        nextButton.textContent = "إعادة الاختبار";
+        nextButton.disabled = false;
+        completed = true;
+      });
+
+      renderQuestion();
+    </script>
+  </body>
+</html>
